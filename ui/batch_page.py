@@ -77,7 +77,7 @@ class BatchPage(tk.Frame):
                  text="Comparison Table  (mean ± std)",
                  font=("Helvetica", 11, "bold"),
                  bg=COLORS_UI["panel"],
-                 fg=COLORS_UI["blue"]).pack(anchor="w", padx=10, pady=(8, 4))
+                 fg=COLORS_UI["accent"]).pack(anchor="w", padx=10, pady=(8, 4))
 
         # Scrollbar for table
         scroll = ttk.Scrollbar(table_frame, orient="vertical")
@@ -175,7 +175,6 @@ class BatchPage(tk.Frame):
 
         # Wrap in complexity format so table/chart code works the same
         self.all_results = {"City Graph": summaries}
-
 
     def _run_batch_suite(self, selected_algos):
         """Run all algorithms on Easy/Medium/Hard random graph suite."""

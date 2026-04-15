@@ -55,12 +55,16 @@ class VisualizerPage(tk.Frame):
         self.positions  = {}       # node name → (x, y) canvas coords
 
         self._build_ui()
-        self._compute_layout()
         self._load_steps()
-        self._draw_graph()
+        self.canvas.bind("<Configure>", self._on_canvas_ready)
+
+    def _on_canvas_ready(self, event):
+        """Called once the canvas has its real size — compute layout and start."""
+        # Unbind so this only fires once
+        self.canvas.unbind("<Configure>")
+        self._compute_layout()
         self._update_step()
         self._toggle_play()
-
         # ── UI Construction ───────────────────────────────────────
 
     def _build_ui(self):
@@ -254,18 +258,23 @@ class VisualizerPage(tk.Frame):
 
         if state:
             current_names  = {state["current"].name}
+            phase          = state.get("phase", "expanded")
             frontier_names = set()
             for item in state["frontier"]:
                 if isinstance(item, tuple):
-                    # BFS/DFS frontier: (node, path, cost) tuples
-                    node = item[0]
-                    if hasattr(node, "name"):
-                        frontier_names.add(node.name)
-                elif isinstance(item, dict) and "current" in item:
-                    # state dict format
-                    frontier_names.add(item["current"].name)
+                    if len(item) == 5:
+                        f, _, g, node, path = item
+                        if hasattr(node, "name"):
+                            frontier_names.add(node.name)
+                    elif len(item) == 3:
+                        node, path, cost = item
+                        if hasattr(node, "name"):
+                            frontier_names.add(node.name)
+                    elif len(item) == 2:
+                        node = item[1]
+                        if hasattr(node, "name"):
+                            frontier_names.add(node.name)
                 elif hasattr(item, "name"):
-                    # raw node
                     frontier_names.add(item.name)
             explored_names = {n for n in state["explored"]}
             path_names     = {n.name for n in state["path"]}
@@ -302,7 +311,8 @@ class VisualizerPage(tk.Frame):
             elif name == self.goal_name:
                 color = COLORS["goal"]
             elif name in current_names:
-                color = COLORS["current"]
+                # If selecting phase show as frontier, if expanded show as current
+                color = COLORS["frontier"] if phase == "selecting" else COLORS["current"]
             elif name in frontier_names:
                 color = COLORS["frontier"]
             elif name in explored_names:
@@ -450,6 +460,7 @@ class VisualizerPage(tk.Frame):
         else:
             self.playing = False
             self.play_btn.config(text="▶ Play")
+            self._log_metrics()
 
     def _step(self):
         if self.step_index < len(self.steps) - 1:
@@ -474,3 +485,43 @@ class VisualizerPage(tk.Frame):
         if self.after_id:
             self.after_cancel(self.after_id)
         self.on_back()
+
+    def _log_metrics(self):
+        """Write final run metrics to outputs/run_log.csv after animation completes."""
+        import csv
+        import os
+        from datetime import datetime
+        from logic.benchmarker import run_once
+
+        # Run once more to get clean metrics
+        result = run_once(self.algo_name, self.graph,
+                          self.start_name, self.goal_name)
+
+        os.makedirs("outputs", exist_ok=True)
+        log_path  = "outputs/run_log.csv"
+        file_exists = os.path.exists(log_path)
+
+        with open(log_path, "a", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=[
+                "timestamp", "algorithm", "graph_type",
+                "start", "goal", "time_s", "memory_kb",
+                "nodes_expanded", "path_cost", "path_length",
+                "solution_depth", "path"
+            ])
+            if not file_exists:
+                writer.writeheader()   # write header only once
+
+            writer.writerow({
+                "timestamp":      datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "algorithm":      self.algo_name,
+                "graph_type":     self.config_data.get("graph_type", "unknown"),
+                "start":          self.start_name,
+                "goal":           self.goal_name,
+                "time_s":         result["time_s"],
+                "memory_kb":      result["memory_kb"],
+                "nodes_expanded": result["nodes_expanded"],
+                "path_cost":      result["path_cost"],
+                "path_length":    result["path_length"],
+                "solution_depth": result["solution_depth"],
+                "path":           " -> ".join(result["path"]) if result["path"] else "None"
+            })

@@ -19,22 +19,34 @@ def _depth_limited(graph, start_node, goal_name, limit):
 
     while stack:
         node, path, cost, depth = stack.pop()
-        explored = {n.name for n in path}   # treat current path as explored
+        explored = {n.name for n in path}
 
+        # First yield — show frontier BEFORE choosing this node
         yield {
             "current":  node,
             "frontier": [],
             "explored": explored,
             "path":     path,
-            "cost":     cost
+            "cost":     cost,
+            "phase":    "selecting"
         }
 
         if node.name == goal_name:
             return
 
         if depth >= limit:
-            continue                        # hit depth limit, don't expand further
+            continue
 
         for neighbor, weight in graph.neighbors(node.name):
             if neighbor.name not in explored:
                 stack.append((neighbor, path + [neighbor], cost + weight, depth + 1))
+
+        # Second yield — show frontier AFTER expanding
+        yield {
+            "current":  node,
+            "frontier": [],
+            "explored": explored,
+            "path":     path,
+            "cost":     cost,
+            "phase":    "expanded"
+    }

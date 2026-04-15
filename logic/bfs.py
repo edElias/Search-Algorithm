@@ -1,4 +1,5 @@
 # Source: https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/
+import heapq
 from collections import deque
 
 def bfs(graph, start_name, goal_name):
@@ -11,14 +12,16 @@ def bfs(graph, start_name, goal_name):
     explored = set()
 
     while frontier:
-        node, path, cost = frontier.popleft()  # FIFO — explores level by level
+        node, path, cost = frontier.popleft()
 
+        # First yield — before choosing
         yield {
             "current":  node,
             "frontier": list(frontier),
             "explored": set(explored),
             "path":     path,
-            "cost":     cost
+            "cost":     cost,
+            "phase":    "selecting"
         }
 
         if node.name == goal_name:
@@ -31,3 +34,13 @@ def bfs(graph, start_name, goal_name):
         for neighbor, weight in graph.neighbors(node.name):
             if neighbor.name not in explored:
                 frontier.append((neighbor, path + [neighbor], cost + weight))
+
+        # Second yield — after expanding
+        yield {
+            "current":  node,
+            "frontier": list(frontier),
+            "explored": set(explored),
+            "path":     path,
+            "cost":     cost,
+            "phase":    "expanded"
+        }

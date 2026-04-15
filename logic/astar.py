@@ -19,6 +19,7 @@ def astar(graph, start_name, goal_name):
     while frontier:
         f, _, g, node, path = heapq.heappop(frontier)
 
+        # First yield — show frontier BEFORE choosing this node
         yield {
             "current":  node,
             "frontier": list(frontier),
@@ -27,7 +28,8 @@ def astar(graph, start_name, goal_name):
             "cost":     g,
             "f":        f,
             "g":        g,
-            "h":        f - g
+            "h":        f - g,
+            "phase":    "selecting"
         }
 
         if node.name == goal_name:
@@ -45,3 +47,15 @@ def astar(graph, start_name, goal_name):
                 f_new = g_new + h_new
                 heapq.heappush(frontier, (f_new, counter, g_new,
                                           neighbor, path + [neighbor]))
+        # Second yield — show frontier AFTER expanding
+        yield {
+            "current":  node,
+            "frontier": list(frontier),
+            "explored": set(explored),
+            "path":     path,
+            "cost":     g,
+            "f":        f,
+            "g":        g,
+            "h":        f - g,
+            "phase":    "expanded"
+        }

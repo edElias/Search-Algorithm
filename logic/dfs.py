@@ -10,14 +10,16 @@ def dfs(graph, start_name, goal_name):
     explored = set()
 
     while frontier:
-        node, path, cost = frontier.pop()  # LIFO — dives deep first
+        node, path, cost = frontier.pop()
 
+        # First yield — before choosing
         yield {
             "current":  node,
             "frontier": list(frontier),
             "explored": set(explored),
             "path":     path,
-            "cost":     cost
+            "cost":     cost,
+            "phase":    "selecting"
         }
 
         if node.name == goal_name:
@@ -30,3 +32,13 @@ def dfs(graph, start_name, goal_name):
         for neighbor, weight in graph.neighbors(node.name):
             if neighbor.name not in explored:
                 frontier.append((neighbor, path + [neighbor], cost + weight))
+
+        # Second yield — after expanding
+        yield {
+            "current":  node,
+            "frontier": list(frontier),
+            "explored": set(explored),
+            "path":     path,
+            "cost":     cost,
+            "phase":    "expanded"
+        }
