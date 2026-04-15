@@ -1,11 +1,13 @@
-import math
-
-"""Claude Prompt:
+"""
+Claude Prompt:
 Should I start with the graph model + loader, based on the assignment details and
 structure that I'll be using?
-
+Generated Node, Edge, and Graph classes with haversine distance for edge
+weights, symmetric edge adding, and a heuristic method for informed search.
 Class functions used where given my Claude, and written with assistance by Claude.
 """
+import math
+
 class Node:
     def __init__(self, name, lat, lon):
         self.name = name

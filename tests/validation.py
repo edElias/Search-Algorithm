@@ -1,7 +1,14 @@
-# tests/validation.py
-# Validation testing for all 5 algorithms on the Kansas city graph (Set 1)
-# Tests that each algorithm returns a consistent path for known start/target pairs
+"""
+Claude Prompt:
+Build tests/validation.py to verify all 5 algorithms return consistent paths
+on the Set 1 Kansas City graph data. Use the provided coordinates and
+adjacency data (coordinates.csv and Adjacencies.txt) to run each algorithm
+on a few selected start and target city pairs.
+For each run, print the full path and path cost so it’s easy to confirm
+everything is working correctly.
 
+Code generated with Claude assistance.
+"""
 from data.city_graph import load_city_graph
 from logic.bfs        import bfs
 from logic.dfs        import dfs

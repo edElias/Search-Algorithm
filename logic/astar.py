@@ -1,4 +1,6 @@
 # Source: https://www.geeksforgeeks.org/a-search-algorithm-in-python/
+#Adapted to fit project graph model and generator pattern.
+#Code generated with Claude assistance.
 
 import heapq
 

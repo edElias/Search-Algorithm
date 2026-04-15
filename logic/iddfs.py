@@ -1,4 +1,6 @@
 # Source: https://www.geeksforgeeks.org/iterative-deepening-searchids-iterative-deepening-depth-first-searchiddfs/
+#Adapted to fit project graph model and generator pattern.
+#Code generated with Claude assistance.
 
 def iddfs(graph, start_name, goal_name):
     start = graph.get_node(start_name)

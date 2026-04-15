@@ -1,4 +1,24 @@
-# Page 2 — Live animation of search + metrics panel
+"""
+Claude Prompt:
+Build visualizer.py as Page 2 of the tkinter app.
+The left side should be a canvas that draws the
+graph and animates the search step by step. The
+right side should have three sections: a node info
+panel that shows g(n), h(n), f(n), and parent, which
+updates automatically during autoplay and also when
+a node is clicked, an open list panel that shows
+the frontier ordering so it’s clear why the next
+node is being picked, and a metrics summary panel.
+At the bottom include controls for Restart, Rewind,
+Pause, and Step, add a speed slider too. Also add
+a color legend at the bottom. The animation should
+start automatically when the page loads. Use a clean
+cream-white background with soft muted colors: green for
+start, red for goal, amber for the current node, blue for
+the frontier, gray for explored nodes, and purple for the final path.
+
+Code generated with Claude assistance.
+"""
 
 import tkinter as tk
 import math

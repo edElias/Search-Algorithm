@@ -20,7 +20,6 @@ selector section should hide automatically since batch runs all 5 algorithms.
 When Single Run is selected it should reappear.
 """
 
-# ui/setup_page.py
 # Page 1 — Setup screen for selecting graph, algorithm, and mode
 
 import tkinter as tk

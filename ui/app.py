@@ -1,5 +1,13 @@
-# ui/app.py
-# Main tkinter application — manages window and page switching
+"""
+Claude Prompt:
+Build app.py as the main tkinter application that initializes the window
+and handles switching between the setup page, visualizer page, and batch
+results page. Routes to the correct page based on the mode selected by
+the user on the setup screen. Color scheme uses a cream white background
+with soft muted accent colors so it is easy on the eyes.
+
+Code generated with Claude assistance.
+"""
 
 import tkinter as tk
 from ui.setup_page import SetupPage

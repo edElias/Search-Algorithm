@@ -1,15 +1,18 @@
 """
 Claude Prompt:
 Build batch_page.py for my tkinter search algorithm project.
-It runs all 5 algorithms (BFS, DFS, IDDFS, Best-First, A*) on Easy/Medium/Hard
-graph settings, 5 repeats each with different seeds, computes mean +- std,
-tracks n_solved and optimality marker. Displays a comparison table in tkinter
-and embeds a matplotlib chart with 3 subplots (Wall-clock Time, Peak Memory,
-Search Effort) with error bars and log scale.
-Uses run_complexity_suite and get_chart_data from logic/benchmarker.py.
+It should run all 5 algorithms (BFS, DFS, IDDFS, Best-First, A*)
+on Easy, Medium, and Hard graph settings, with 5 runs each using
+different seeds. Compute mean +- std, track n_solved, and include
+an optimality marker.
+Display a comparison table in tkinter and embed a matplotlib chart
+with 3 subplots (Wall-clock Time, Peak Memory, Search Effort),
+all with error bars and using a log scale.
+Use run_complexity_suite and get_chart_data from logic/benchmarker.py.
+
+Code generated with Claude assistance.
 """
 
-# ui/batch_page.py
 # Page 3 — Batch Compare results with table and chart
 
 import tkinter as tk

@@ -1,5 +1,7 @@
 # Source: https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/
-import heapq
+#Adapted to fit project graph model and generator pattern.
+#Code generated with Claude assistance.
+
 from collections import deque
 
 def bfs(graph, start_name, goal_name):

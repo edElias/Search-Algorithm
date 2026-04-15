@@ -1,21 +1,27 @@
+"""
+Claude Prompt:
+Build random_graph.py to generate a random weighted graph with N nodes,
+branching factor b using Poisson distribution, uniform edge weights [min, max],
+and a seed for reproducibility. Nodes get random lat/lon coordinates so the
+haversine heuristic still works.
+
+Generates a random weighted graph.
+
+Parameters:
+    n: number of nodes
+    branching_factor: expected number of neighbors per node (Poisson)
+    weight_min: minimum edge weight
+    weight_max maximum edge weight
+    seed: integer seed for reproducibility
+
+Code generated with Claude assistance.
+"""
 import random
 import math
 from model.graph import Graph, Node
 
 def generate_random_graph(n=20, branching_factor=3,
                           weight_min=1, weight_max=10, seed=None):
-    """
-    Class functions used where given by Claude, and written or reviewed with assistance by Claude
-
-    Generates a random weighted graph.
-
-    Parameters:
-        n               : number of nodes
-        branching_factor: expected number of neighbors per node (Poisson)
-        weight_min      : minimum edge weight
-        weight_max      : maximum edge weight
-        seed            : integer seed for reproducibility
-    """
     rng = random.Random(seed)
 
     graph = Graph()

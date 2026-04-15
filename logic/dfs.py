@@ -1,4 +1,6 @@
 # Source: https://www.freecodecamp.org/news/graph-algorithms-in-python-bfs-dfs-and-beyond/
+#Adapted to fit project graph model and generator pattern.
+#Code generated with Claude assistance.
 
 def dfs(graph, start_name, goal_name):
     start = graph.get_node(start_name)

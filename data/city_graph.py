@@ -1,5 +1,11 @@
 
-#Class functions used where given by Claude, and written or reviewed with assistance by Claude
+"""
+Claude Prompt:
+Build city_graph.py to parse the two provided data files into a Graph object.
+Load coordinates.csv to create Node objects with name, lat, lon.
+Load Adjacencies.txt where each line has one city followed by its neighbors.
+Add symmetric edges between all adjacent cities using haversine distance as weight.
+"""
 
 import csv
 import os

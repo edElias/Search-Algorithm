@@ -1,6 +1,6 @@
 """
 Claude prompt:
-Build logic/benchmarker.py for my Python search algorithm project. This
+Build benchmarker.py for my Python search algorithm project. This
 should be logic only with no UI or pygame. It needs two modes. First is
 a single run mode where I run one selected algorithm on one graph and
 collect all the metrics for that run. Second is a batch compare mode

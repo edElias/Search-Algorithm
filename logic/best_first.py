@@ -1,4 +1,6 @@
 # Source: https://www.geeksforgeeks.org/best-first-search-informed-search/
+#Adapted to fit project graph model and generator pattern.
+#Code generated with Claude assistance.
 
 # logic/best_first.py
 import heapq
